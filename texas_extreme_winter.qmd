@@ -33,7 +33,7 @@ h08v06_0216<- rast('data/VNP46A1/VNP46A1.A2021047.h08v06.001.2021048091105.tif')
 # upload prepared a Geopackages 
 roads <- read_sf('data/gis_osm_roads_free_1.gpkg', query = "SELECT * FROM gis_osm_roads_free_1 WHERE fclass='motorway'")
 buildings <- read_sf('data/gis_osm_buildings_a_free_1.gpkg', query ="SELECT *
-FROM gis_osm_buildings_a_free_1`WHERE (type IS NULL AND name IS NULL)`")
+FROM gis_osm_buildings_a_free_1 WHERE (type IS NULL AND name IS NULL)")
 ```
 
 # Check CRS and resolutions
@@ -111,7 +111,7 @@ rcl <- matrix(c(-Inf, 200, 0, # No blackout
 reclassified <- classify(light_differ, rcl = rcl)
 
 # Assign blackouts and non-blackouts
-blackout_mask <- ifel(light_differ == 0, NA, 1)
+blackout_mask <- ifel(reclassified == 0, NA, 1)
 
 # Crop to houston extent, turn into polygons, and reproject to EPSG:3083 (NAD83 / Texas Centric Albers Equal Area)
 houston_blackout <- blackout_mask |> 
@@ -137,7 +137,6 @@ highways_buffer <- highways |>
 blackout_no_highways <- st_difference(houston_blackout, highways_buffer)
 ```
 ```{r}
-
 # Post-storm map with 200m highway buffer 
 tm_shape(pre_storm) +
   tm_raster(col.scale = tm_scale_continuous_log1p(values = c("black", "white")),
@@ -164,7 +163,7 @@ homes_impacted <- st_filter(homes, blackout_no_highways)
 nrow(homes_impacted)
 ```
 
-Based on my analysis, an estimate of the number of 476,027 homes in Houston that lost power. This amount of homes does not seem accurate, due to the severity of the storm and the amount of residents reported to have been impacted. 
+Based on my analysis, an estimate of the number of 134,703 homes in Houston that lost power. This amount of homes does not seem accurate, due to the severity of the storm and the amount of residents reported to have been impacted. 
 
 ## Reflection
 
