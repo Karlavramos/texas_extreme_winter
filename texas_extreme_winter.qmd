@@ -163,7 +163,7 @@ homes_impacted <- st_filter(homes, blackout_no_highways)
 nrow(homes_impacted)
 ```
 
-Based on my analysis, an estimate of the number of 134,703 homes in Houston that lost power. This amount of homes does not seem accurate, due to the severity of the storm and the amount of residents reported to have been impacted. 
+Based on my analysis, an estimate of more than 157,000 homes in Houston that lost power. This amount of homes does not seem accurate, due to the severity of the storm and the amount of residents reported to have been impacted.  
 
 ## Reflection
 
